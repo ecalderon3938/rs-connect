@@ -15,6 +15,10 @@ import authRoutes from './routes/auth';
 import homeRoutes from './routes/homes';
 import deviceRoutes from './routes/devices';
 import automationRoutes from './routes/automations';
+import aiRoutes from './routes/ai';
+
+// Services
+import { aiIntegration } from './services/aiIntegration';
 
 dotenv.config();
 
@@ -124,6 +128,7 @@ app.use(`${apiPrefix}/auth`, authRoutes);
 app.use(`${apiPrefix}/homes`, homeRoutes);
 app.use(`${apiPrefix}/devices`, deviceRoutes);
 app.use(`${apiPrefix}/automations`, automationRoutes);
+app.use(`${apiPrefix}/ai`, aiRoutes);
 
 // Socket.io
 io.on('connection', (socket) => {
@@ -134,10 +139,23 @@ io.on('connection', (socket) => {
     logger.info(`Client ${socket.id} joined home ${homeId}`);
   });
   
+  socket.on('join-user', (userId: string) => {
+    socket.join(`user:${userId}`);
+    logger.info(`Client ${socket.id} joined user room ${userId}`);
+  });
+  
+  socket.on('join-device', (deviceId: string) => {
+    socket.join(`device:${deviceId}`);
+    logger.info(`Client ${socket.id} joined device room ${deviceId}`);
+  });
+  
   socket.on('disconnect', (reason) => {
     logger.info(`Client disconnected: ${socket.id}, reason: ${reason}`);
   });
 });
+
+// Initialize AI Integration
+aiIntegration.initialize(io);
 
 export { io, logger };
 

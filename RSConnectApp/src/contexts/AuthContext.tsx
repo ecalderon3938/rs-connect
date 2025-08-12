@@ -42,12 +42,21 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const login = async (credentials: LoginCredentials) => {
     try {
+      console.log('Attempting login with:', { email: credentials.email });
       const authResponse: AuthResponse = await apiService.login(credentials);
+      console.log('Login successful:', { user: authResponse.user.name });
+      
       setUser(authResponse.user);
       await AsyncStorage.setItem('userData', JSON.stringify(authResponse.user));
     } catch (error) {
       console.error('Login error:', error);
-      throw error;
+      
+      // Provide more specific error messages
+      if (error instanceof Error) {
+        throw new Error(error.message);
+      } else {
+        throw new Error('Login failed. Please check your credentials and try again.');
+      }
     }
   };
 

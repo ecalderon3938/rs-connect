@@ -67,5 +67,6 @@ export type RootStackParamList = {
 export type MainTabParamList = {
   Home: undefined;
   Devices: undefined;
+  Enhanced: undefined;
   Settings: undefined;
 };

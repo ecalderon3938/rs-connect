@@ -1,0 +1,1712 @@
+[
+  {
+    "input": "turn on all the lights",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn on every light",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "light up the whole house",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "illuminate everything",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "switch on all lighting",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn all lights on",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it bright everywhere",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "activate all the lighting",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn on all lights in the house",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "light up all rooms",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn on every single light",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "illuminate the entire house",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "on"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off all lights except kitchen",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off everything but the kitchen light",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lights off everywhere except kitchen",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "kill all lights but keep kitchen on",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off all lighting except in the kitchen",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "darkness everywhere except kitchen",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off every light but leave kitchen",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "shut off all lights but not kitchen",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off all the lights except the kitchen one",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lights out everywhere but kitchen stays on",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all_except",
+      "exception": "kitchen",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "dim all lights to 30%",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set all lights to 30 percent",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make everything 30% brightness",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "reduce all lighting to thirty percent",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set house lights to 30%",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lower all lights to 30 percent",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "dim everything to thirty percent",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set all lighting to 30%",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make all lights 30% bright",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "adjust all lights to 30 percent",
+    "intent": "control_light",
+    "entities": {
+      "scope": "all",
+      "deviceType": "light",
+      "action": "dim",
+      "percentage": 30
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set romantic mood",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "create romantic atmosphere",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "romantic lighting please",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it romantic",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set the mood for romance",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "romantic scene",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "create a romantic vibe",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "romantic ambiance",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set romantic lighting",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it romantic in here",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "romantic",
+      "mood": "romantic"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "movie time",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set movie mode",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "movie night setup",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "prepare for movie",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "cinema mode",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "movie watching scene",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set up for movie night",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "movie scene please",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "get ready for movie",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "activate movie mode",
+    "intent": "scene_control",
+    "entities": {
+      "scene": "movie",
+      "activity": "movie"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "good morning",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "morning routine",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "start my day",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "wake up sequence",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "good morning setup",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "morning scene",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "start the morning",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "begin morning routine",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "morning time",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "wake me up",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "morning",
+      "time": "morning"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "goodnight",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "bedtime routine",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "going to sleep",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "time for bed",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "night time",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "bedtime sequence",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "good night setup",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "prepare for sleep",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "sleep mode",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "going to bed",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "bedtime",
+      "time": "night"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "I'm leaving",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "leaving home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "going out",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "departure mode",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "away mode",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "I'm going out",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "leaving the house",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "away from home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "heading out",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "goodbye house",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "departure",
+      "presence": "away"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "I'm home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "I'm back",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "home again",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "just got home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "arrived home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "back home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "I've returned",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "home sweet home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "I'm here",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "welcome me home",
+    "intent": "routine_control",
+    "entities": {
+      "routine": "arrival",
+      "presence": "home"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off bedroom and bathroom lights",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lights off in bedroom and bathroom",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off lights in bedroom and bathroom",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "bedroom and bathroom lights off",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "shut off bedroom and bathroom lighting",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off the bedroom and bathroom lights",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lights out in bedroom and bathroom",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "bedroom and bathroom darkness",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off lights bedroom bathroom",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "bedroom bathroom lights off",
+    "intent": "control_multiple",
+    "entities": {
+      "rooms": [
+        "bedroom",
+        "bathroom"
+      ],
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "if nobody is in living room turn off lights",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off living room lights if empty",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lights off in living room if no one there",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off lights when living room is empty",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "living room lights off if unoccupied",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "shut off living room lights if vacant",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn off lights if living room empty",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lights out in living room when empty",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "if living room empty turn lights off",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "no one in living room so lights off",
+    "intent": "control_conditional",
+    "entities": {
+      "room": "living room",
+      "condition": "unoccupied",
+      "deviceType": "light",
+      "action": "off"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it warmer",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "increase temperature",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn up the heat",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "it's too cold",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "heat it up",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "raise the temperature",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "warmer please",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "bump up the temp",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn heat up",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it toasty",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "increase",
+      "adjustment": "warmer"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it cooler",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn down temperature",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "it's too hot",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "cool it down",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lower the temperature",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "cooler please",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "turn on AC",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "air conditioning on",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it chilly",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "bring temp down",
+    "intent": "control_temperature",
+    "entities": {
+      "deviceType": "thermostat",
+      "action": "decrease",
+      "adjustment": "cooler"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "open the blinds",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "raise the shades",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "let some light in",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "open curtains",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "open window coverings",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "raise all blinds",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "open all shades",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "let sunlight in",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "open up the windows",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "blinds up",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "open"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "close the blinds",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lower the shades",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "block the sun",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "close curtains",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "close window coverings",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "lower all blinds",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "close all shades",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "make it dark",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "shut the blinds",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "blinds down",
+    "intent": "control_shades",
+    "entities": {
+      "deviceType": "shades",
+      "action": "close"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "what's the status",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "how are things",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "what's happening",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "give me an update",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "status report",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "what's going on",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "tell me what's on",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "what devices are active",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "house status",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "what's currently on",
+    "intent": "status_inquiry",
+    "entities": {
+      "requestType": "status"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "set party lights in living room and kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "party mode living room and kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "colorful lights in living room and kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "party scene living room kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "fun lighting living room and kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "celebration lights living room kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "party atmosphere living room and kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "festive lighting living room kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "party setup living room and kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  },
+  {
+    "input": "party vibes living room kitchen",
+    "intent": "complex_scene",
+    "entities": {
+      "scene": "party",
+      "rooms": [
+        "living room",
+        "kitchen"
+      ],
+      "mood": "festive"
+    },
+    "confidence": 0.9
+  }
+]
