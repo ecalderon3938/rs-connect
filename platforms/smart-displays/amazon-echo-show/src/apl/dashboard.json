@@ -1,0 +1,646 @@
+{
+  "type": "APL",
+  "version": "1.9",
+  "license": "Copyright 2024 RS Connect. All rights reserved.",
+  "theme": "dark",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "version": "1.7.0"
+    }
+  ],
+  "resources": [
+    {
+      "description": "RS Connect color palette and dimensions",
+      "colors": {
+        "primaryBlue": "#007AFF",
+        "primaryGreen": "#34C759", 
+        "primaryRed": "#FF3B30",
+        "primaryOrange": "#FF9500",
+        "primaryPurple": "#AF52DE",
+        "backgroundDark": "#1C1C1E",
+        "backgroundMedium": "#2C2C2E",
+        "backgroundLight": "#3A3A3C",
+        "textPrimary": "#FFFFFF",
+        "textSecondary": "#8E8E93",
+        "cardBackground": "#2C2C2E",
+        "accentColor": "#007AFF"
+      },
+      "dimensions": {
+        "cardSpacing": "20dp",
+        "cardRadius": "12dp",
+        "iconSize": "32dp",
+        "headerHeight": "80dp",
+        "footerHeight": "60dp"
+      }
+    }
+  ],
+  "styles": {
+    "cardStyle": {
+      "values": [
+        {
+          "backgroundColor": "@cardBackground",
+          "borderRadius": "@cardRadius",
+          "borderWidth": "1dp",
+          "borderColor": "@backgroundLight"
+        }
+      ]
+    },
+    "titleStyle": {
+      "values": [
+        {
+          "color": "@textPrimary",
+          "fontSize": "24dp",
+          "fontWeight": "bold"
+        }
+      ]
+    },
+    "subtitleStyle": {
+      "values": [
+        {
+          "color": "@textSecondary", 
+          "fontSize": "16dp",
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    "iconStyle": {
+      "values": [
+        {
+          "width": "@iconSize",
+          "height": "@iconSize",
+          "color": "@accentColor"
+        }
+      ]
+    }
+  },
+  "onMount": [
+    {
+      "type": "SendEvent",
+      "arguments": [
+        "dashboardMounted"
+      ]
+    }
+  ],
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "width": "100vw",
+        "height": "100vh",
+        "direction": "column",
+        "backgroundColor": "@backgroundDark",
+        "items": [
+          {
+            "type": "Container",
+            "style": "cardStyle",
+            "width": "100%",
+            "height": "@headerHeight",
+            "direction": "row",
+            "alignItems": "center",
+            "paddingLeft": "40dp",
+            "paddingRight": "40dp",
+            "items": [
+              {
+                "type": "Text",
+                "style": "titleStyle",
+                "text": "RS Connect Smart Home",
+                "grow": 1
+              },
+              {
+                "type": "Text", 
+                "style": "subtitleStyle",
+                "text": "${payload.currentTime}",
+                "textAlign": "right"
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "width": "100%",
+            "grow": 1,
+            "paddingLeft": "@cardSpacing",
+            "paddingRight": "@cardSpacing",
+            "paddingTop": "@cardSpacing",
+            "direction": "column",
+            "items": [
+              {
+                "type": "Container",
+                "width": "100%", 
+                "height": "50%",
+                "direction": "row",
+                "spacing": "@cardSpacing",
+                "items": [
+                  {
+                    "type": "TouchWrapper",
+                    "width": "33.33%",
+                    "height": "100%",
+                    "onPress": [
+                      {
+                        "type": "SendEvent",
+                        "arguments": [
+                          "tilePressed",
+                          "status"
+                        ]
+                      }
+                    ],
+                    "item": {
+                      "type": "Container",
+                      "style": "cardStyle",
+                      "width": "100%",
+                      "height": "100%",
+                      "direction": "column",
+                      "justifyContent": "spaceBetween",
+                      "padding": "20dp",
+                      "items": [
+                        {
+                          "type": "Container",
+                          "direction": "row",
+                          "alignItems": "center",
+                          "spacing": "12dp",
+                          "items": [
+                            {
+                              "type": "VectorGraphic",
+                              "style": "iconStyle",
+                              "source": "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                            },
+                            {
+                              "type": "Text",
+                              "style": "titleStyle",
+                              "text": "Status",
+                              "fontSize": "20dp"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Container",
+                          "direction": "column",
+                          "spacing": "8dp",
+                          "items": [
+                            {
+                              "type": "Text",
+                              "style": "subtitleStyle",
+                              "text": "${payload.homeStatus.mode} Mode"
+                            },
+                            {
+                              "type": "Text",
+                              "style": "subtitleStyle",
+                              "text": "${payload.homeStatus.onlineDevices}/${payload.homeStatus.totalDevices} Devices"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "TouchWrapper",
+                    "width": "33.33%",
+                    "height": "100%",
+                    "onPress": [
+                      {
+                        "type": "SendEvent",
+                        "arguments": [
+                          "tilePressed",
+                          "rooms"
+                        ]
+                      }
+                    ],
+                    "item": {
+                      "type": "Container",
+                      "style": "cardStyle",
+                      "width": "100%",
+                      "height": "100%",
+                      "direction": "column",
+                      "justifyContent": "spaceBetween",
+                      "padding": "20dp",
+                      "items": [
+                        {
+                          "type": "Container",
+                          "direction": "row",
+                          "alignItems": "center",
+                          "spacing": "12dp",
+                          "items": [
+                            {
+                              "type": "VectorGraphic",
+                              "style": "iconStyle",
+                              "source": "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 16H9v-6h2v6zm4 0h-2v-6h2v6zm4-8H5V7h14v4z"
+                            },
+                            {
+                              "type": "Text",
+                              "style": "titleStyle",
+                              "text": "Rooms",
+                              "fontSize": "20dp"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Sequence",
+                          "width": "100%",
+                          "height": "80dp",
+                          "scrollDirection": "vertical",
+                          "data": "${payload.rooms}",
+                          "items": [
+                            {
+                              "type": "Container",
+                              "direction": "row",
+                              "justifyContent": "spaceBetween",
+                              "paddingTop": "4dp",
+                              "paddingBottom": "4dp",
+                              "items": [
+                                {
+                                  "type": "Text",
+                                  "style": "subtitleStyle",
+                                  "text": "${data.name}"
+                                },
+                                {
+                                  "type": "Text",
+                                  "style": "subtitleStyle",
+                                  "text": "${data.onlineCount}/${data.totalCount}",
+                                  "color": "${data.onlineCount == data.totalCount ? '@primaryGreen' : '@primaryOrange'}"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "TouchWrapper",
+                    "width": "33.33%",
+                    "height": "100%",
+                    "onPress": [
+                      {
+                        "type": "SendEvent",
+                        "arguments": [
+                          "tilePressed",
+                          "scenes"
+                        ]
+                      }
+                    ],
+                    "item": {
+                      "type": "Container",
+                      "style": "cardStyle",
+                      "width": "100%",
+                      "height": "100%",
+                      "direction": "column",
+                      "justifyContent": "spaceBetween",
+                      "padding": "20dp",
+                      "items": [
+                        {
+                          "type": "Container",
+                          "direction": "row",
+                          "alignItems": "center",
+                          "spacing": "12dp",
+                          "items": [
+                            {
+                              "type": "VectorGraphic",
+                              "style": "iconStyle",
+                              "source": "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                            },
+                            {
+                              "type": "Text",
+                              "style": "titleStyle",
+                              "text": "Scenes",
+                              "fontSize": "20dp"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Container",
+                          "direction": "column",
+                          "spacing": "8dp",
+                          "items": [
+                            {
+                              "type": "Text",
+                              "style": "subtitleStyle",
+                              "text": "${payload.scenes.length} Available"
+                            },
+                            {
+                              "type": "Text",
+                              "style": "subtitleStyle",
+                              "text": "${payload.activeScenes} Active",
+                              "color": "@primaryGreen"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "width": "100%",
+                "height": "50%",
+                "direction": "row",
+                "spacing": "@cardSpacing",
+                "paddingTop": "@cardSpacing",
+                "items": [
+                  {
+                    "type": "TouchWrapper",
+                    "width": "25%",
+                    "height": "100%",
+                    "onPress": [
+                      {
+                        "type": "SendEvent",
+                        "arguments": [
+                          "tilePressed",
+                          "climate"
+                        ]
+                      }
+                    ],
+                    "item": {
+                      "type": "Container",
+                      "style": "cardStyle",
+                      "width": "100%",
+                      "height": "100%",
+                      "direction": "column",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "padding": "20dp",
+                      "items": [
+                        {
+                          "type": "VectorGraphic",
+                          "style": "iconStyle",
+                          "width": "48dp",
+                          "height": "48dp",
+                          "source": "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "titleStyle",
+                          "text": "${payload.climate.currentTemp}°",
+                          "fontSize": "28dp",
+                          "textAlign": "center"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "subtitleStyle",
+                          "text": "Climate",
+                          "textAlign": "center"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "TouchWrapper",
+                    "width": "25%",
+                    "height": "100%",
+                    "onPress": [
+                      {
+                        "type": "SendEvent",
+                        "arguments": [
+                          "tilePressed",
+                          "security"
+                        ]
+                      }
+                    ],
+                    "item": {
+                      "type": "Container",
+                      "style": "cardStyle",
+                      "width": "100%",
+                      "height": "100%",
+                      "direction": "column",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "padding": "20dp",
+                      "items": [
+                        {
+                          "type": "VectorGraphic",
+                          "style": "iconStyle",
+                          "width": "48dp",
+                          "height": "48dp",
+                          "color": "${payload.security.isArmed ? '@primaryRed' : '@primaryGreen'}",
+                          "source": "M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11H15.4C16,11 16.4,11.4 16.4,12V16C16.4,16.6 16,17 15.4,17H8.6C8,17 7.6,16.6 7.6,16V12C7.6,11.4 8,11 8.6,11H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.4,8.7 10.4,10V11H13.6V10C13.6,8.7 12.8,8.2 12,8.2Z"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "titleStyle",
+                          "text": "${payload.security.isArmed ? 'Armed' : 'Disarmed'}",
+                          "fontSize": "18dp",
+                          "textAlign": "center",
+                          "color": "${payload.security.isArmed ? '@primaryRed' : '@primaryGreen'}"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "subtitleStyle",
+                          "text": "Security",
+                          "textAlign": "center"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "TouchWrapper",
+                    "width": "25%",
+                    "height": "100%",
+                    "onPress": [
+                      {
+                        "type": "SendEvent",
+                        "arguments": [
+                          "tilePressed",
+                          "energy"
+                        ]
+                      }
+                    ],
+                    "item": {
+                      "type": "Container",
+                      "style": "cardStyle",
+                      "width": "100%",
+                      "height": "100%",
+                      "direction": "column",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "padding": "20dp",
+                      "items": [
+                        {
+                          "type": "VectorGraphic",
+                          "style": "iconStyle",
+                          "width": "48dp",
+                          "height": "48dp",
+                          "color": "@primaryOrange",
+                          "source": "M11,9V7L6,12L11,17V15C13.76,15 16,12.76 16,10C16,9.76 15.97,9.53 15.94,9.31L14.44,10.81C14.16,11.39 13.64,11.79 13,11.93C12.72,11.97 12.37,12 12,12C11.64,12 11.29,11.97 11,11.93V9Z"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "titleStyle",
+                          "text": "${payload.energy.currentUsage}W",
+                          "fontSize": "18dp",
+                          "textAlign": "center"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "subtitleStyle",
+                          "text": "Energy",
+                          "textAlign": "center"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "TouchWrapper",
+                    "width": "25%",
+                    "height": "100%",
+                    "onPress": [
+                      {
+                        "type": "SendEvent",
+                        "arguments": [
+                          "tilePressed",
+                          "cameras"
+                        ]
+                      }
+                    ],
+                    "item": {
+                      "type": "Container",
+                      "style": "cardStyle",
+                      "width": "100%",
+                      "height": "100%",
+                      "direction": "column",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "padding": "20dp",
+                      "items": [
+                        {
+                          "type": "VectorGraphic",
+                          "style": "iconStyle",
+                          "width": "48dp",
+                          "height": "48dp",
+                          "source": "M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "titleStyle",
+                          "text": "${payload.cameras.count}",
+                          "fontSize": "28dp",
+                          "textAlign": "center"
+                        },
+                        {
+                          "type": "Text",
+                          "style": "subtitleStyle",
+                          "text": "Cameras",
+                          "textAlign": "center"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Container",
+            "width": "100%",
+            "height": "@footerHeight",
+            "direction": "row",
+            "alignItems": "center",
+            "justifyContent": "center",
+            "backgroundColor": "@backgroundMedium",
+            "spacing": "40dp",
+            "items": [
+              {
+                "type": "TouchWrapper",
+                "width": "120dp",
+                "height": "40dp",
+                "onPress": [
+                  {
+                    "type": "SendEvent",
+                    "arguments": [
+                      "quickAction",
+                      "allLightsOn"
+                    ]
+                  }
+                ],
+                "item": {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "backgroundColor": "@primaryGreen",
+                  "borderRadius": "20dp",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "All Lights On",
+                      "color": "@textPrimary",
+                      "fontSize": "14dp",
+                      "fontWeight": "bold"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "TouchWrapper",
+                "width": "120dp",
+                "height": "40dp",
+                "onPress": [
+                  {
+                    "type": "SendEvent",
+                    "arguments": [
+                      "quickAction",
+                      "allLightsOff"
+                    ]
+                  }
+                ],
+                "item": {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "backgroundColor": "@primaryRed",
+                  "borderRadius": "20dp",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "All Lights Off",
+                      "color": "@textPrimary",
+                      "fontSize": "14dp",
+                      "fontWeight": "bold"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "TouchWrapper",
+                "width": "120dp",
+                "height": "40dp",
+                "onPress": [
+                  {
+                    "type": "SendEvent",
+                    "arguments": [
+                      "quickAction",
+                      "goodnight"
+                    ]
+                  }
+                ],
+                "item": {
+                  "type": "Container",
+                  "width": "100%",
+                  "height": "100%",
+                  "backgroundColor": "@primaryPurple",
+                  "borderRadius": "20dp",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "items": [
+                    {
+                      "type": "Text",
+                      "text": "Good Night",
+                      "color": "@textPrimary",
+                      "fontSize": "14dp",
+                      "fontWeight": "bold"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

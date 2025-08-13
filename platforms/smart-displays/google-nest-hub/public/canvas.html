@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS Connect Smart Home</title>
+    <link rel="stylesheet" href="/static/css/canvas.css">
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div id="loading" class="loading-screen">
+            <div class="spinner"></div>
+            <h2>Loading RS Connect...</h2>
+        </div>
+        
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <header class="header">
+                <h1>RS Connect Smart Home</h1>
+                <div class="time" id="current-time"></div>
+            </header>
+            
+            <div class="dashboard-grid">
+                <div class="tile status-tile" id="status-tile">
+                    <div class="tile-header">
+                        <i class="icon home-icon"></i>
+                        <h3>Home Status</h3>
+                    </div>
+                    <div class="tile-content">
+                        <div class="status-item">
+                            <span class="label">Mode:</span>
+                            <span class="value" id="home-mode">Home</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Devices:</span>
+                            <span class="value" id="device-count">0/0 Online</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tile quick-actions-tile" id="quick-actions-tile">
+                    <div class="tile-header">
+                        <i class="icon lightning-icon"></i>
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="tile-content">
+                        <div class="quick-actions-grid" id="quick-actions-grid">
+                            <!-- Dynamic quick action buttons -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tile rooms-tile" id="rooms-tile">
+                    <div class="tile-header">
+                        <i class="icon rooms-icon"></i>
+                        <h3>Rooms</h3>
+                    </div>
+                    <div class="tile-content">
+                        <div class="rooms-list" id="rooms-list">
+                            <!-- Dynamic rooms list -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tile climate-tile" id="climate-tile">
+                    <div class="tile-header">
+                        <i class="icon thermostat-icon"></i>
+                        <h3>Climate</h3>
+                    </div>
+                    <div class="tile-content">
+                        <div class="temperature-display">
+                            <div class="current-temp" id="current-temp">72°</div>
+                            <div class="target-temp">→ <span id="target-temp">75°</span></div>
+                        </div>
+                        <div class="climate-controls">
+                            <button class="temp-btn" id="temp-down" onclick="adjustTemperature(-1)">−</button>
+                            <button class="temp-btn" id="temp-up" onclick="adjustTemperature(1)">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tile security-tile" id="security-tile">
+                    <div class="tile-header">
+                        <i class="icon security-icon"></i>
+                        <h3>Security</h3>
+                    </div>
+                    <div class="tile-content">
+                        <div class="security-status" id="security-status">
+                            <div class="status-indicator disarmed" id="security-indicator"></div>
+                            <div class="status-text" id="security-text">Disarmed</div>
+                        </div>
+                        <button class="security-btn" id="security-toggle" onclick="toggleSecurity()">
+                            Arm System
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="tile energy-tile" id="energy-tile">
+                    <div class="tile-header">
+                        <i class="icon energy-icon"></i>
+                        <h3>Energy</h3>
+                    </div>
+                    <div class="tile-content">
+                        <div class="energy-display">
+                            <div class="current-usage">
+                                <span class="usage-value" id="current-usage">1.2kW</span>
+                                <span class="usage-label">Current</span>
+                            </div>
+                            <div class="today-usage">
+                                <span class="usage-value" id="today-usage">24.5</span>
+                                <span class="usage-label">kWh Today</span>
+                            </div>
+                        </div>
+                        <canvas id="energy-chart" width="200" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="footer">
+                <div class="footer-buttons">
+                    <button class="footer-btn" onclick="showView('rooms')" data-view="rooms">
+                        <i class="icon rooms-icon"></i>
+                        <span>Rooms</span>
+                    </button>
+                    <button class="footer-btn" onclick="showView('scenes')" data-view="scenes">
+                        <i class="icon scenes-icon"></i>
+                        <span>Scenes</span>
+                    </button>
+                    <button class="footer-btn" onclick="showView('security')" data-view="security">
+                        <i class="icon security-icon"></i>
+                        <span>Security</span>
+                    </button>
+                    <button class="footer-btn" onclick="showView('cameras')" data-view="cameras">
+                        <i class="icon camera-icon"></i>
+                        <span>Cameras</span>
+                    </button>
+                    <button class="footer-btn" onclick="showView('settings')" data-view="settings">
+                        <i class="icon settings-icon"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </footer>
+        </div>
+        
+        <!-- Room Details View -->
+        <div id="room-view" class="view">
+            <header class="header">
+                <button class="back-btn" onclick="showView('dashboard')">← Back</button>
+                <h1 id="room-title">Room</h1>
+            </header>
+            
+            <div class="room-controls">
+                <div class="room-actions">
+                    <button class="room-action-btn" onclick="controlAllDevices('turnOn')">All On</button>
+                    <button class="room-action-btn" onclick="controlAllDevices('turnOff')">All Off</button>
+                </div>
+            </div>
+            
+            <div class="devices-grid" id="devices-grid">
+                <!-- Dynamic device tiles -->
+            </div>
+        </div>
+        
+        <!-- Scenes View -->
+        <div id="scenes-view" class="view">
+            <header class="header">
+                <button class="back-btn" onclick="showView('dashboard')">← Back</button>
+                <h1>Scenes</h1>
+            </header>
+            
+            <div class="scenes-grid" id="scenes-grid">
+                <!-- Dynamic scene tiles -->
+            </div>
+        </div>
+        
+        <!-- Security View -->
+        <div id="security-view" class="view">
+            <header class="header">
+                <button class="back-btn" onclick="showView('dashboard')">← Back</button>
+                <h1>Security System</h1>
+            </header>
+            
+            <div class="security-panel">
+                <div class="security-status-large">
+                    <div class="status-circle" id="security-status-circle">
+                        <i class="icon security-icon"></i>
+                    </div>
+                    <h2 id="security-status-text">System Disarmed</h2>
+                </div>
+                
+                <div class="security-modes">
+                    <button class="security-mode-btn" onclick="armSecurity('home')" data-mode="home">
+                        <i class="icon home-icon"></i>
+                        <span>Home</span>
+                    </button>
+                    <button class="security-mode-btn" onclick="armSecurity('away')" data-mode="away">
+                        <i class="icon away-icon"></i>
+                        <span>Away</span>
+                    </button>
+                    <button class="security-mode-btn" onclick="armSecurity('night')" data-mode="night">
+                        <i class="icon night-icon"></i>
+                        <span>Night</span>
+                    </button>
+                    <button class="security-mode-btn disarm" onclick="disarmSecurity()">
+                        <i class="icon disarm-icon"></i>
+                        <span>Disarm</span>
+                    </button>
+                </div>
+                
+                <div class="security-sensors">
+                    <h3>Sensors Status</h3>
+                    <div class="sensors-list" id="sensors-list">
+                        <!-- Dynamic sensors list -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cameras View -->
+        <div id="cameras-view" class="view">
+            <header class="header">
+                <button class="back-btn" onclick="showView('dashboard')">← Back</button>
+                <h1>Security Cameras</h1>
+            </header>
+            
+            <div class="cameras-grid" id="cameras-grid">
+                <!-- Dynamic camera feeds -->
+            </div>
+        </div>
+        
+        <!-- Settings View -->
+        <div id="settings-view" class="view">
+            <header class="header">
+                <button class="back-btn" onclick="showView('dashboard')">← Back</button>
+                <h1>Settings</h1>
+            </header>
+            
+            <div class="settings-list">
+                <div class="settings-section">
+                    <h3>Display</h3>
+                    <div class="setting-item">
+                        <span>Brightness</span>
+                        <input type="range" id="brightness-slider" min="10" max="100" value="80" onchange="updateBrightness(this.value)">
+                    </div>
+                    <div class="setting-item">
+                        <span>Auto-refresh</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="auto-refresh" checked onchange="toggleAutoRefresh(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Voice</h3>
+                    <div class="setting-item">
+                        <span>Voice feedback</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="voice-feedback" checked onchange="toggleVoiceFeedback(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>About</h3>
+                    <div class="setting-item">
+                        <span>Version</span>
+                        <span class="setting-value">1.0.0</span>
+                    </div>
+                    <div class="setting-item">
+                        <span>Last sync</span>
+                        <span class="setting-value" id="last-sync">Just now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+    
+    <script>
+        // Initialize the Interactive Canvas
+        const rsConnectCanvas = {
+            userId: null,
+            socket: null,
+            currentView: 'dashboard',
+            data: {},
+            
+            init: function() {
+                console.log('Initializing RS Connect Canvas...');
+                this.updateTime();
+                setInterval(() => this.updateTime(), 1000);
+                
+                // Connect to Socket.IO for real-time updates
+                this.connectSocket();
+                
+                // Hide loading screen
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('dashboard-view').classList.add('active');
+            },
+            
+            connectSocket: function() {
+                this.socket = io();
+                
+                this.socket.on('connect', () => {
+                    console.log('Connected to RS Connect server');
+                    if (this.userId) {
+                        this.socket.emit('join_user', this.userId);
+                    }
+                });
+                
+                this.socket.on('device_updated', (data) => {
+                    this.handleDeviceUpdate(data);
+                });
+                
+                this.socket.on('scene_updated', (data) => {
+                    this.handleSceneUpdate(data);
+                });
+                
+                this.socket.on('security_updated', (data) => {
+                    this.handleSecurityUpdate(data);
+                });
+                
+                this.socket.on('climate_updated', (data) => {
+                    this.handleClimateUpdate(data);
+                });
+            },
+            
+            updateTime: function() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+                const element = document.getElementById('current-time');
+                if (element) {
+                    element.textContent = timeString;
+                }
+            },
+            
+            handleDeviceUpdate: function(data) {
+                console.log('Device updated:', data);
+                // Update device UI elements
+                this.showToast(`${data.deviceName || 'Device'} updated`, 'success');
+                
+                // Refresh current view data if needed
+                if (this.currentView === 'dashboard' || this.currentView === 'room') {
+                    this.refreshCurrentView();
+                }
+            },
+            
+            handleSceneUpdate: function(data) {
+                console.log('Scene updated:', data);
+                this.showToast('Scene activated', 'success');
+                this.refreshCurrentView();
+            },
+            
+            handleSecurityUpdate: function(data) {
+                console.log('Security updated:', data);
+                this.updateSecurityDisplay(data);
+                this.showToast('Security system updated', 'info');
+            },
+            
+            handleClimateUpdate: function(data) {
+                console.log('Climate updated:', data);
+                this.updateClimateDisplay(data);
+                this.showToast('Climate adjusted', 'info');
+            },
+            
+            showToast: function(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.textContent = message;
+                
+                container.appendChild(toast);
+                
+                // Auto-remove after 3 seconds
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            },
+            
+            refreshCurrentView: function() {
+                // Refresh the current view's data
+                switch (this.currentView) {
+                    case 'dashboard':
+                        this.loadDashboard();
+                        break;
+                    case 'room':
+                        this.loadRoomDetails(this.data.currentRoomId);
+                        break;
+                    case 'scenes':
+                        this.loadScenes();
+                        break;
+                    case 'security':
+                        this.loadSecurity();
+                        break;
+                }
+            }
+        };
+        
+        // Global functions for canvas interactions
+        function showView(viewName) {
+            console.log('Showing view:', viewName);
+            
+            // Hide all views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Show selected view
+            const targetView = document.getElementById(`${viewName}-view`);
+            if (targetView) {
+                targetView.classList.add('active');
+                rsConnectCanvas.currentView = viewName;
+                
+                // Load view-specific data
+                switch (viewName) {
+                    case 'rooms':
+                        rsConnectCanvas.loadRooms();
+                        break;
+                    case 'scenes':
+                        rsConnectCanvas.loadScenes();
+                        break;
+                    case 'security':
+                        rsConnectCanvas.loadSecurity();
+                        break;
+                    case 'cameras':
+                        rsConnectCanvas.loadCameras();
+                        break;
+                    case 'settings':
+                        rsConnectCanvas.loadSettings();
+                        break;
+                }
+            }
+        }
+        
+        function adjustTemperature(delta) {
+            const currentTemp = parseInt(document.getElementById('target-temp').textContent);
+            const newTemp = currentTemp + delta;
+            
+            // Update display immediately for responsiveness
+            document.getElementById('target-temp').textContent = newTemp + '°';
+            
+            // Send command to server
+            if (rsConnectCanvas.socket && rsConnectCanvas.userId) {
+                rsConnectCanvas.socket.emit('climate_adjust', {
+                    userId: rsConnectCanvas.userId,
+                    temperature: newTemp
+                });
+            }
+        }
+        
+        function toggleSecurity() {
+            const isArmed = document.getElementById('security-indicator').classList.contains('armed');
+            const action = isArmed ? 'disarm' : 'arm_home';
+            
+            if (rsConnectCanvas.socket && rsConnectCanvas.userId) {
+                rsConnectCanvas.socket.emit('security_control', {
+                    userId: rsConnectCanvas.userId,
+                    action: action
+                });
+            }
+        }
+        
+        function armSecurity(mode) {
+            if (rsConnectCanvas.socket && rsConnectCanvas.userId) {
+                rsConnectCanvas.socket.emit('security_control', {
+                    userId: rsConnectCanvas.userId,
+                    action: 'arm',
+                    mode: mode
+                });
+            }
+        }
+        
+        function disarmSecurity() {
+            if (rsConnectCanvas.socket && rsConnectCanvas.userId) {
+                rsConnectCanvas.socket.emit('security_control', {
+                    userId: rsConnectCanvas.userId,
+                    action: 'disarm'
+                });
+            }
+        }
+        
+        // Initialize when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            rsConnectCanvas.init();
+        });
+        
+        // Handle Interactive Canvas callbacks from Google Assistant
+        window.interactiveCanvas = {
+            onUpdate: function(data) {
+                console.log('Canvas update received:', data);
+                
+                if (data.userId) {
+                    rsConnectCanvas.userId = data.userId;
+                    if (rsConnectCanvas.socket) {
+                        rsConnectCanvas.socket.emit('join_user', data.userId);
+                    }
+                }
+                
+                if (data.view) {
+                    showView(data.view);
+                }
+                
+                if (data.data) {
+                    rsConnectCanvas.data = { ...rsConnectCanvas.data, ...data.data };
+                    rsConnectCanvas.updateDisplayFromData(data.data);
+                }
+            }
+        };
+    </script>
+    
+    <script src="/static/js/canvas.js"></script>
+</body>
+</html>
