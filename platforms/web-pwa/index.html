@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#007AFF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="RS Connect" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="RS Connect" />
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167x167.png" />
+    
+    <!-- Apple Splash Screens -->
+    <link rel="apple-touch-startup-image" href="/apple-splash-2048-2732.png" sizes="2048x2732" />
+    <link rel="apple-touch-startup-image" href="/apple-splash-1668-2224.png" sizes="1668x2224" />
+    <link rel="apple-touch-startup-image" href="/apple-splash-1536-2048.png" sizes="1536x2048" />
+    <link rel="apple-touch-startup-image" href="/apple-splash-1125-2436.png" sizes="1125x2436" />
+    <link rel="apple-touch-startup-image" href="/apple-splash-1242-2208.png" sizes="1242x2208" />
+    <link rel="apple-touch-startup-image" href="/apple-splash-750-1334.png" sizes="750x1334" />
+    <link rel="apple-touch-startup-image" href="/apple-splash-828-1792.png" sizes="828x1792" />
+    
+    <!-- SEO Meta Tags -->
+    <title>RS Connect - Universal Smart Home Management</title>
+    <meta name="description" content="Control all your smart home devices from one unified platform. Compatible with Zigbee, Z-Wave, Matter, Thread, WiFi and proprietary protocols." />
+    <meta name="keywords" content="smart home, home automation, IoT, zigbee, z-wave, matter, thread, wifi, home control" />
+    <meta name="author" content="RS Connect Inc." />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RS Connect - Universal Smart Home Management" />
+    <meta property="og:description" content="Control all your smart home devices from one unified platform." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://app.rsconnect.com" />
+    <meta property="og:site_name" content="RS Connect" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RS Connect - Universal Smart Home Management" />
+    <meta name="twitter:description" content="Control all your smart home devices from one unified platform." />
+    <meta name="twitter:image" content="/twitter-image.png" />
+    
+    <!-- Preconnect to API and CDN -->
+    <link rel="preconnect" href="https://api.rsconnect.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Critical CSS for above-the-fold content -->
+    <style>
+      /* Critical loading styles */
+      .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+        color: white;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      
+      .loading-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 24px;
+        animation: pulse 2s infinite;
+      }
+      
+      .loading-text {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      
+      .loading-subtext {
+        font-size: 16px;
+        opacity: 0.8;
+        margin-bottom: 32px;
+      }
+      
+      .loading-spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Hide loading when app is ready */
+      .app-ready .loading-container {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading-container" id="loading-screen">
+      <svg class="loading-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" stroke="white" stroke-width="2" fill="none" opacity="0.3"/>
+        <circle cx="50" cy="50" r="35" stroke="white" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="20" fill="white"/>
+        <path d="M40 45 L50 55 L65 40" stroke="#007AFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="loading-text">RS Connect</div>
+      <div class="loading-subtext">Connecting your smart home...</div>
+      <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- React App Root -->
+    <div id="root"></div>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      // Remove loading screen when app loads
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.body.classList.add('app-ready');
+        }, 1000);
+      });
+      
+      // Error handling
+      window.addEventListener('error', (event) => {
+        console.error('Application error:', event.error);
+        // Could send to error reporting service
+      });
+      
+      window.addEventListener('unhandledrejection', (event) => {
+        console.error('Unhandled promise rejection:', event.reason);
+        // Could send to error reporting service
+      });
+    </script>
+    
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

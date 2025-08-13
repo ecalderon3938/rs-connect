@@ -1,0 +1,268 @@
+{
+  "timestamp": "2025-08-13T10:34:35.452Z",
+  "duration": 15768,
+  "environment": {
+    "node": "v22.14.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "configuration": {
+    "parallel": false,
+    "timeout": 300000,
+    "retryFailedTests": false,
+    "maxRetries": 2
+  },
+  "summary": {
+    "totalSuites": 13,
+    "passed": 0,
+    "failed": 13,
+    "errors": 0,
+    "totalTests": 13,
+    "totalPassed": 0,
+    "totalFailed": 13,
+    "totalSkipped": 0
+  },
+  "results": [
+    {
+      "suite": "LocalFirstIntegrationTest",
+      "description": "Tests offline-first functionality and local operations",
+      "status": "FAILED",
+      "duration": 3199,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "npm warn exec The following package was not found and will be installed: mocha@11.7.1\nError: No test files found: \"/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/offline-operation.test.js\"\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:22.884Z"
+    },
+    {
+      "suite": "AIIntegrationTest",
+      "description": "Tests AI inference and edge processing capabilities",
+      "status": "FAILED",
+      "duration": 974,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "Error: No test files found: \"/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/local-ai-inference.test.js\"\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:23.859Z"
+    },
+    {
+      "suite": "EdgeAIProcessingTest",
+      "description": "Tests edge AI processing with <500ms inference",
+      "status": "FAILED",
+      "duration": 960,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/ai-test-utilities'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/edge-ai-processing.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/edge-ai-processing.test.js:1:43)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/edge-ai-processing.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:24.819Z"
+    },
+    {
+      "suite": "PredictiveUITest",
+      "description": "Tests predictive UI and user interaction",
+      "status": "FAILED",
+      "duration": 992,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/ai-test-utilities'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/predictive-ui.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/predictive-ui.test.js:1:43)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/predictive-ui.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:25.811Z"
+    },
+    {
+      "suite": "ProtocolIntegrationTest",
+      "description": "Tests universal device protocol support",
+      "status": "FAILED",
+      "duration": 973,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/test-harness'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/protocol-integration.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/protocol-integration.test.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/protocol-integration.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:26.784Z"
+    },
+    {
+      "suite": "DeviceDiscoveryTest",
+      "description": "Tests device discovery across protocols",
+      "status": "FAILED",
+      "duration": 1075,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/test-harness'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/device-discovery.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/device-discovery.test.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/device-discovery.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:27.859Z"
+    },
+    {
+      "suite": "DeviceControlTest",
+      "description": "Tests device control functionality",
+      "status": "FAILED",
+      "duration": 1058,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/test-harness'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/device-control.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/device-control.test.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/device-control.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:28.917Z"
+    },
+    {
+      "suite": "RealtimeSyncTest",
+      "description": "Tests realtime state synchronization",
+      "status": "FAILED",
+      "duration": 1062,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "Error: No test files found: \"/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/state-synchronization.test.js\"\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:29.979Z"
+    },
+    {
+      "suite": "BidirectionalSyncTest",
+      "description": "Tests bidirectional sync between frontend and backend",
+      "status": "FAILED",
+      "duration": 1113,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/test-harness'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/bidirectional-sync.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/bidirectional-sync.test.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/bidirectional-sync.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:31.092Z"
+    },
+    {
+      "suite": "EventDrivenUpdatesTest",
+      "description": "Tests event-driven state updates",
+      "status": "FAILED",
+      "duration": 1063,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/test-harness'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/event-driven-updates.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/event-driven-updates.test.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/event-driven-updates.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:32.155Z"
+    },
+    {
+      "suite": "VoiceIntegrationTest",
+      "description": "Tests local voice processing without cloud",
+      "status": "FAILED",
+      "duration": 1135,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module 'natural'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/utils/voice-test-utilities.js\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/local-voice-processing.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/utils/voice-test-utilities.js:6:17)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/local-voice-processing.test.js:1:49)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/utils/voice-test-utilities.js',\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/local-voice-processing.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:33.290Z"
+    },
+    {
+      "suite": "PerformanceTest",
+      "description": "Tests system performance and response times",
+      "status": "FAILED",
+      "duration": 1074,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/test-harness'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/response-time-validation.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/response-time-validation.test.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/response-time-validation.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:34.364Z"
+    },
+    {
+      "suite": "ChaosEngineeringTest",
+      "description": "Tests system resilience under failure conditions",
+      "status": "FAILED",
+      "duration": 1086,
+      "stats": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failures": [
+        {
+          "error": "\n Exception during run: Error: Cannot find module './utils/test-harness'\nRequire stack:\n- /Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/chaos-engineering.test.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1225:15)\n    at Function._load (node:internal/modules/cjs/loader:1055:27)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/chaos-engineering.test.js:2:25)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at cjsLoader (node:internal/modules/esm/translators:262:5)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:196:7)\n    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:578:26)\n    at async formattedImport (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:9:14)\n    at async Object.requireModule [as requireOrImport] (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:97:28)\n    at async exports.loadFilesAsync (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/nodejs/esm-utils.js:123:20)\n    at async singleRun (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run-helpers.js:164:3)\n    at async exports.handler (/Users/ecalderon/.npm/_npx/508606763866ae01/node_modules/mocha/lib/cli/run.js:379:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/ecalderon/rs-connect-setup/rs-connect/rs-connect-integration-tests/tests/integration/chaos-engineering.test.js'\n  ]\n}\n"
+        }
+      ],
+      "timestamp": "2025-08-13T10:34:35.451Z"
+    }
+  ],
+  "performance": {
+    "avgDuration": 1212.6153846153845,
+    "minDuration": 960,
+    "maxDuration": 3199,
+    "p50Duration": 1063,
+    "p95Duration": 3199
+  }
+}

@@ -1,0 +1,598 @@
+name: RS Connect Integration Tests
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'tests/**'
+      - '.github/workflows/integration-tests.yml'
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened]
+  schedule:
+    # Run nightly tests at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Specific test suite to run'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - local-first
+          - ai
+          - protocols
+          - sync
+          - voice
+          - performance
+          - chaos
+
+jobs:
+  setup-environment:
+    name: Setup Test Environment
+    runs-on: ubuntu-latest
+    outputs:
+      test-matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+          cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
+
+      - name: Cache Dependencies
+        uses: actions/cache@v3
+        id: cache-deps
+        with:
+          path: |
+            ~/.npm
+            node_modules
+            */node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: Install Dependencies
+        if: steps.cache-deps.outputs.cache-hit != 'true'
+        run: |
+          npm ci --prefix rs-connect-integration-tests
+          npm ci --prefix backend
+          npm ci --prefix frontend
+
+      - name: Setup Test Matrix
+        id: set-matrix
+        run: |
+          if [[ "${{ github.event.inputs.test_suite }}" == "all" ]] || [[ -z "${{ github.event.inputs.test_suite }}" ]]; then
+            echo "matrix={\"suite\":[\"local-first\",\"ai\",\"protocols\",\"sync\",\"voice\",\"performance\"]}" >> $GITHUB_OUTPUT
+          else
+            echo "matrix={\"suite\":[\"${{ github.event.inputs.test_suite }}\"]}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Setup RS Connect Test Environment
+        run: |
+          # Create necessary directories
+          mkdir -p reports
+          mkdir -p logs
+          mkdir -p test-data
+          
+          # Setup environment configuration
+          cat > .env.test << EOF
+          NODE_ENV=test
+          TEST_MODE=integration
+          LOG_LEVEL=debug
+          DISABLE_CLOUD=true
+          LOCAL_FIRST=true
+          AI_MODE=local
+          PROTOCOL_MOCK=true
+          EOF
+          
+          # Initialize test database
+          if [ -f "scripts/setup-test-db.sh" ]; then
+            bash scripts/setup-test-db.sh
+          fi
+          
+          # Start mock services in background
+          cd rs-connect-integration-tests
+          npm run setup
+
+      - name: Verify Environment
+        run: |
+          node --version
+          npm --version
+          echo "Working directory: $(pwd)"
+          echo "Test environment configured successfully"
+
+  integration-tests:
+    name: Run Integration Tests - ${{ matrix.suite }}
+    needs: setup-environment
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{fromJson(needs.setup-environment.outputs.test-matrix)}}
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+          cache: 'npm'
+
+      - name: Restore Dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.npm
+            node_modules
+            */node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install Dependencies
+        run: |
+          cd rs-connect-integration-tests
+          npm ci
+
+      - name: Run ${{ matrix.suite }} Tests
+        id: run-tests
+        run: |
+          cd rs-connect-integration-tests
+          
+          case "${{ matrix.suite }}" in
+            "local-first")
+              npm run test:local-first
+              ;;
+            "ai")
+              npm run test:ai
+              ;;
+            "protocols")
+              npm run test:protocols
+              ;;
+            "sync")
+              npm run test:sync
+              ;;
+            "voice")
+              npm run test:voice
+              ;;
+            "performance")
+              npm run test:performance
+              ;;
+            "chaos")
+              npm run test:chaos
+              ;;
+            *)
+              npm test
+              ;;
+          esac
+        continue-on-error: true
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-results-${{ matrix.suite }}
+          path: |
+            rs-connect-integration-tests/reports/*.json
+            rs-connect-integration-tests/logs/*.log
+          retention-days: 30
+
+      - name: Check Test Status
+        if: steps.run-tests.outcome == 'failure'
+        run: exit 1
+
+  validate-local-first:
+    name: Validate Local-First Architecture
+    needs: setup-environment
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+
+      - name: Restore Dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.npm
+            node_modules
+            */node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install Dependencies
+        run: |
+          cd rs-connect-integration-tests
+          npm ci
+
+      - name: Validate Offline Operation
+        run: |
+          cd rs-connect-integration-tests
+          
+          # Run offline operation tests
+          npm run test:local-first -- --grep "offline"
+          
+          # Validate response times
+          node -e "
+            const report = require('./reports/latest-report.json');
+            const deviceToggleTime = report.performance?.deviceToggle?.avg || 0;
+            const aiInferenceTime = report.performance?.aiInference?.avg || 0;
+            
+            console.log('Device Toggle Avg: ' + deviceToggleTime + 'ms');
+            console.log('AI Inference Avg: ' + aiInferenceTime + 'ms');
+            
+            if (deviceToggleTime > 100) {
+              console.error('❌ Device toggle exceeds 100ms requirement');
+              process.exit(1);
+            }
+            if (aiInferenceTime > 500) {
+              console.error('❌ AI inference exceeds 500ms requirement');
+              process.exit(1);
+            }
+            console.log('✅ Local-first performance validated');
+          "
+
+      - name: Validate Data Persistence
+        run: |
+          cd rs-connect-integration-tests
+          
+          # Test data persistence during offline
+          npm run test:local-first -- --grep "persistence"
+
+      - name: Validate State Synchronization
+        run: |
+          cd rs-connect-integration-tests
+          
+          # Test state sync when coming back online
+          npm run test:sync -- --grep "offline.*online"
+
+  chaos-engineering:
+    name: Chaos Engineering Tests
+    needs: integration-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name == 'schedule' || github.event.inputs.test_suite == 'chaos'
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+
+      - name: Restore Dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.npm
+            node_modules
+            */node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install Dependencies
+        run: |
+          cd rs-connect-integration-tests
+          npm ci
+
+      - name: Run Chaos Tests
+        run: |
+          cd rs-connect-integration-tests
+          
+          # Run chaos engineering tests
+          npm run test:chaos
+          
+          # Validate resilience score
+          node -e "
+            const report = require('./reports/latest-report.json');
+            const chaosResults = report.results?.find(r => r.suite === 'ChaosEngineeringTest');
+            const resilienceScore = chaosResults?.metrics?.resilienceScore || 0;
+            
+            console.log('Resilience Score: ' + resilienceScore + '%');
+            
+            if (resilienceScore < 70) {
+              console.error('❌ Resilience score below 70% threshold');
+              process.exit(1);
+            }
+            console.log('✅ System resilience validated');
+          "
+
+  generate-report:
+    name: Generate Integration Report
+    needs: [integration-tests, validate-local-first]
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+
+      - name: Download All Test Results
+        uses: actions/download-artifact@v3
+        with:
+          path: test-artifacts
+
+      - name: Consolidate Reports
+        run: |
+          mkdir -p consolidated-reports
+          
+          # Merge all test reports
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            
+            const reports = [];
+            const artifactsDir = 'test-artifacts';
+            
+            // Read all test result files
+            if (fs.existsSync(artifactsDir)) {
+              const suites = fs.readdirSync(artifactsDir);
+              for (const suite of suites) {
+                const reportPath = path.join(artifactsDir, suite, 'reports');
+                if (fs.existsSync(reportPath)) {
+                  const files = fs.readdirSync(reportPath);
+                  for (const file of files) {
+                    if (file.endsWith('.json')) {
+                      const content = fs.readFileSync(path.join(reportPath, file), 'utf8');
+                      reports.push(JSON.parse(content));
+                    }
+                  }
+                }
+              }
+            }
+            
+            // Generate consolidated report
+            const consolidatedReport = {
+              timestamp: new Date().toISOString(),
+              workflow: {
+                run_id: '${{ github.run_id }}',
+                run_number: '${{ github.run_number }}',
+                event: '${{ github.event_name }}',
+                ref: '${{ github.ref }}',
+                sha: '${{ github.sha }}'
+              },
+              summary: {
+                totalSuites: reports.length,
+                passed: reports.filter(r => r.summary?.failed === 0).length,
+                failed: reports.filter(r => r.summary?.failed > 0).length,
+                totalTests: reports.reduce((sum, r) => sum + (r.summary?.totalTests || 0), 0),
+                totalPassed: reports.reduce((sum, r) => sum + (r.summary?.totalPassed || 0), 0),
+                totalFailed: reports.reduce((sum, r) => sum + (r.summary?.totalFailed || 0), 0)
+              },
+              suiteResults: reports.map(r => ({
+                suite: r.suite || 'unknown',
+                status: r.summary?.failed === 0 ? 'PASSED' : 'FAILED',
+                tests: r.summary?.totalTests || 0,
+                passed: r.summary?.totalPassed || 0,
+                failed: r.summary?.totalFailed || 0,
+                duration: r.duration || 0
+              }))
+            };
+            
+            fs.writeFileSync(
+              'consolidated-reports/integration-report.json',
+              JSON.stringify(consolidatedReport, null, 2)
+            );
+            
+            console.log('📊 Consolidated Report Generated');
+            console.log('Summary:', consolidatedReport.summary);
+          "
+
+      - name: Generate HTML Report
+        run: |
+          cat > consolidated-reports/index.html << 'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>RS Connect Integration Test Report</title>
+            <style>
+              body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+              .header { background: #2c3e50; color: white; padding: 20px; border-radius: 8px; }
+              .summary { display: flex; gap: 20px; margin: 20px 0; }
+              .card { background: white; padding: 20px; border-radius: 8px; flex: 1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+              .passed { color: #27ae60; }
+              .failed { color: #e74c3c; }
+              .suite-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
+              .suite-card { background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #3498db; }
+              .suite-card.passed { border-left-color: #27ae60; }
+              .suite-card.failed { border-left-color: #e74c3c; }
+              .metric { font-size: 2em; font-weight: bold; }
+              .label { color: #7f8c8d; font-size: 0.9em; }
+            </style>
+          </head>
+          <body>
+            <div class="header">
+              <h1>🏠 RS Connect Integration Test Report</h1>
+              <div>Run #${{ github.run_number }} | ${{ github.event_name }} | ${{ github.ref }}</div>
+            </div>
+            
+            <div class="summary">
+              <div class="card">
+                <div class="label">Total Tests</div>
+                <div class="metric" id="total-tests">-</div>
+              </div>
+              <div class="card">
+                <div class="label">Passed</div>
+                <div class="metric passed" id="passed-tests">-</div>
+              </div>
+              <div class="card">
+                <div class="label">Failed</div>
+                <div class="metric failed" id="failed-tests">-</div>
+              </div>
+              <div class="card">
+                <div class="label">Success Rate</div>
+                <div class="metric" id="success-rate">-</div>
+              </div>
+            </div>
+            
+            <h2>Test Suite Results</h2>
+            <div class="suite-grid" id="suite-results"></div>
+            
+            <script>
+              fetch('integration-report.json')
+                .then(res => res.json())
+                .then(data => {
+                  document.getElementById('total-tests').textContent = data.summary.totalTests;
+                  document.getElementById('passed-tests').textContent = data.summary.totalPassed;
+                  document.getElementById('failed-tests').textContent = data.summary.totalFailed;
+                  
+                  const rate = data.summary.totalTests > 0 
+                    ? ((data.summary.totalPassed / data.summary.totalTests) * 100).toFixed(1)
+                    : 0;
+                  document.getElementById('success-rate').textContent = rate + '%';
+                  
+                  const suiteContainer = document.getElementById('suite-results');
+                  data.suiteResults.forEach(suite => {
+                    const card = document.createElement('div');
+                    card.className = 'suite-card ' + (suite.status === 'PASSED' ? 'passed' : 'failed');
+                    card.innerHTML = `
+                      <h3>${suite.suite}</h3>
+                      <div>Status: <span class="${suite.status === 'PASSED' ? 'passed' : 'failed'}">${suite.status}</span></div>
+                      <div>Tests: ${suite.passed}/${suite.tests} passed</div>
+                      <div>Duration: ${(suite.duration / 1000).toFixed(2)}s</div>
+                    `;
+                    suiteContainer.appendChild(card);
+                  });
+                });
+            </script>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload Consolidated Report
+        uses: actions/upload-artifact@v3
+        with:
+          name: integration-report
+          path: consolidated-reports/
+          retention-days: 90
+
+      - name: Deploy Report to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./consolidated-reports
+          destination_dir: test-reports/${{ github.run_number }}
+
+      - name: Post Report Summary to PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('consolidated-reports/integration-report.json', 'utf8'));
+            
+            const passRate = report.summary.totalTests > 0 
+              ? ((report.summary.totalPassed / report.summary.totalTests) * 100).toFixed(1)
+              : 0;
+            
+            const status = report.summary.totalFailed === 0 ? '✅' : '❌';
+            const statusText = report.summary.totalFailed === 0 ? 'PASSED' : 'FAILED';
+            
+            const comment = `## ${status} Integration Test Results
+            
+            **Status:** ${statusText}
+            **Success Rate:** ${passRate}%
+            **Total Tests:** ${report.summary.totalTests}
+            **Passed:** ${report.summary.totalPassed}
+            **Failed:** ${report.summary.totalFailed}
+            
+            ### Suite Results
+            ${report.suiteResults.map(s => 
+              `- ${s.status === 'PASSED' ? '✅' : '❌'} **${s.suite}**: ${s.passed}/${s.tests} passed (${(s.duration/1000).toFixed(2)}s)`
+            ).join('\n')}
+            
+            [View Full Report](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            `;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+      - name: Update Status Check
+        if: always()
+        run: |
+          cd rs-connect-integration-tests
+          
+          # Check if all tests passed
+          node -e "
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('../consolidated-reports/integration-report.json', 'utf8'));
+            
+            if (report.summary.totalFailed > 0) {
+              console.error('❌ Integration tests failed');
+              console.error('Failed tests: ' + report.summary.totalFailed);
+              process.exit(1);
+            }
+            
+            console.log('✅ All integration tests passed');
+            console.log('Total tests: ' + report.summary.totalTests);
+            console.log('Success rate: 100%');
+          "
+
+  notify:
+    name: Send Notifications
+    needs: [generate-report]
+    runs-on: ubuntu-latest
+    if: always() && (github.event_name == 'schedule' || failure())
+    
+    steps:
+      - name: Determine Status
+        id: status
+        run: |
+          if [[ "${{ needs.generate-report.result }}" == "success" ]]; then
+            echo "status=✅ Passed" >> $GITHUB_OUTPUT
+            echo "color=good" >> $GITHUB_OUTPUT
+          else
+            echo "status=❌ Failed" >> $GITHUB_OUTPUT
+            echo "color=danger" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Send Slack Notification
+        if: env.SLACK_WEBHOOK_URL
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          curl -X POST $SLACK_WEBHOOK_URL \
+            -H 'Content-Type: application/json' \
+            -d '{
+              "text": "RS Connect Integration Tests ${{ steps.status.outputs.status }}",
+              "attachments": [{
+                "color": "${{ steps.status.outputs.color }}",
+                "fields": [
+                  {"title": "Workflow", "value": "${{ github.workflow }}", "short": true},
+                  {"title": "Run", "value": "#${{ github.run_number }}", "short": true},
+                  {"title": "Branch", "value": "${{ github.ref_name }}", "short": true},
+                  {"title": "Trigger", "value": "${{ github.event_name }}", "short": true}
+                ],
+                "actions": [{
+                  "type": "button",
+                  "text": "View Results",
+                  "url": "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                }]
+              }]
+            }'

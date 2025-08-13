@@ -1,0 +1,195 @@
+{
+  "rooms": [
+    {
+      "id": "living_room",
+      "name": "Living Room",
+      "type": "common_area",
+      "floor": 1,
+      "dimensions": {
+        "width": 20,
+        "length": 15,
+        "height": 10,
+        "unit": "feet"
+      },
+      "devices": [
+        "light_001",
+        "shade_001",
+        "speaker_001",
+        "sensor_001"
+      ],
+      "connectedRooms": ["kitchen", "hallway", "entryway"],
+      "metadata": {
+        "windows": 3,
+        "doors": 2,
+        "occupants": 0,
+        "temperature": 72,
+        "humidity": 45
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "type": "utility",
+      "floor": 1,
+      "dimensions": {
+        "width": 12,
+        "length": 14,
+        "height": 10,
+        "unit": "feet"
+      },
+      "devices": [
+        "plug_001"
+      ],
+      "connectedRooms": ["living_room", "dining_room"],
+      "metadata": {
+        "windows": 2,
+        "doors": 2,
+        "appliances": ["refrigerator", "stove", "dishwasher"],
+        "temperature": 73,
+        "humidity": 50
+      }
+    },
+    {
+      "id": "master_bedroom",
+      "name": "Master Bedroom",
+      "type": "bedroom",
+      "floor": 2,
+      "dimensions": {
+        "width": 14,
+        "length": 16,
+        "height": 9,
+        "unit": "feet"
+      },
+      "devices": [],
+      "connectedRooms": ["master_bathroom", "hallway_upstairs"],
+      "metadata": {
+        "windows": 2,
+        "doors": 2,
+        "occupants": 0,
+        "temperature": 70,
+        "humidity": 42
+      }
+    },
+    {
+      "id": "hallway",
+      "name": "Hallway",
+      "type": "corridor",
+      "floor": 1,
+      "dimensions": {
+        "width": 4,
+        "length": 20,
+        "height": 10,
+        "unit": "feet"
+      },
+      "devices": [
+        "thermostat_001"
+      ],
+      "connectedRooms": ["living_room", "kitchen", "entryway", "bathroom"],
+      "metadata": {
+        "windows": 0,
+        "doors": 5,
+        "temperature": 72,
+        "humidity": 45
+      }
+    },
+    {
+      "id": "entryway",
+      "name": "Entryway",
+      "type": "entrance",
+      "floor": 1,
+      "dimensions": {
+        "width": 8,
+        "length": 8,
+        "height": 10,
+        "unit": "feet"
+      },
+      "devices": [
+        "lock_001"
+      ],
+      "connectedRooms": ["living_room", "hallway", "exterior"],
+      "metadata": {
+        "windows": 2,
+        "doors": 2,
+        "temperature": 71,
+        "humidity": 48
+      }
+    },
+    {
+      "id": "exterior",
+      "name": "Exterior",
+      "type": "outdoor",
+      "floor": 0,
+      "dimensions": {
+        "width": 50,
+        "length": 100,
+        "height": 0,
+        "unit": "feet"
+      },
+      "devices": [
+        "camera_001",
+        "doorbell_001"
+      ],
+      "connectedRooms": ["entryway", "garage"],
+      "metadata": {
+        "temperature": 65,
+        "humidity": 60,
+        "weatherCondition": "clear"
+      }
+    },
+    {
+      "id": "garage",
+      "name": "Garage",
+      "type": "utility",
+      "floor": 0,
+      "dimensions": {
+        "width": 20,
+        "length": 20,
+        "height": 10,
+        "unit": "feet"
+      },
+      "devices": [],
+      "connectedRooms": ["kitchen", "exterior"],
+      "metadata": {
+        "doors": 3,
+        "vehicles": 2,
+        "temperature": 68,
+        "humidity": 55
+      }
+    }
+  ],
+  "floors": [
+    {
+      "level": 0,
+      "name": "Basement/Garage",
+      "rooms": ["garage"],
+      "totalArea": 400
+    },
+    {
+      "level": 1,
+      "name": "Main Floor",
+      "rooms": ["living_room", "kitchen", "hallway", "entryway"],
+      "totalArea": 1200
+    },
+    {
+      "level": 2,
+      "name": "Upper Floor",
+      "rooms": ["master_bedroom", "hallway_upstairs"],
+      "totalArea": 800
+    }
+  ],
+  "home": {
+    "id": "home_001",
+    "name": "Test Smart Home",
+    "address": "123 Smart Street, Tech City, TC 12345",
+    "type": "single_family",
+    "totalArea": 2400,
+    "floors": 3,
+    "rooms": 7,
+    "occupants": 4,
+    "timezone": "America/Los_Angeles",
+    "coordinates": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  }
+}
